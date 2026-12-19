@@ -6,7 +6,7 @@ services:
       - "8000:8000"
     environment:
       PORT: "8000"
-      DB_PATH: /data/vibrant.db
+      DB_PATH: /data/virant.db
       SECRET: ${SECRET:?Set a long random SECRET in .env}
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}

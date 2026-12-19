@@ -1,100 +1,85 @@
-# Vibrant Fresh Farms — Fresh Tracker
+# Virant Fresh Farms — Fresh Tracker
 
-A responsive, installable farm-tracking PWA with admin/editor/viewer roles, multiple logins, farm isolation, and multi-device sync. This deployment uses **GitHub Pages for the public static frontend** and a **SQLite/Python API on your laptop**, exposed worldwide during laptop run hours through **Tailscale Funnel**.
+A rebuilt, mobile-adaptive, installable farm tracker with a **real multi-device backend**. One deployment serves the web app and its API from the same origin; there is no separately hosted API to configure. The API is Python standard library + SQLite: no third-party runtime packages.
 
-## Why GitHub Pages can work here
+## Important hosting distinction
 
-GitHub Pages **can host the frontend**: HTML, CSS, JavaScript, icons and the PWA shell. It cannot run the Python API or provide a shared writable database. That is why the backend runs on your laptop instead. The browser sends authenticated API requests from the Pages site to the laptop's HTTPS Funnel URL.
+**GitHub is the source-code home; GitHub Pages cannot run this backend or persist shared SQLite data.** For shared multi-device data, deploy this repository as one web service with a persistent disk (the included Render Blueprint does this). That single service hosts both UI and API. GitHub can trigger automatic redeploys when you push changes. I could not create/push a GitHub repository from this session because GitHub account access is not available here; the repo is prepared for you to import/push.
 
-```text
-Phones / computers anywhere
-       │  HTTPS
-       ├── GitHub Pages: static frontend (public, worldwide)
-       │
-       └── Tailscale Funnel: stable HTTPS URL (only while laptop + internet are on)
-                    │
-                    └── Python API + SQLite database on the laptop
-```
-
-This is **not unlimited**: the laptop's disk, uptime, CPU, internet connection, browser storage and Tailscale Funnel bandwidth still impose practical limits. But it avoids a metered cloud database quota. For large record histories, the backend now syncs **only changes after the initial snapshot** rather than repeatedly downloading the full history each minute. First-time devices still need an initial data pull. Keep database backups and test restores.
-
-## One-time setup
-
-### A. Put the static app on GitHub Pages
-
-1. Create a GitHub repository. For GitHub Pages on GitHub Free, make the repository **public**. The frontend contains no passwords, tokens, database, or signing secret; the app source will be visible.
-2. Upload/push this project to the repository's `main` branch. Never upload `backend/.env`, `*.db`, `*.sqlite3`, backups, or farm data. These are excluded by `.gitignore`.
-3. In the repository, go to **Settings → Pages** and select **GitHub Actions** as the build/deployment source. The included `.github/workflows/deploy-pages.yml` publishes only the static app files.
-4. Note the Pages site address. It is usually `https://OWNER.github.io/REPOSITORY/` (for a `OWNER.github.io` repository, it is `https://OWNER.github.io/`). Enter this address in the backend setup wizard.
-
-### B. Set up the laptop backend with the wizard
-
-Python 3.10+ is required. The backend has no pip dependencies. Tkinter is used for the desktop wizard (usually included with Windows/macOS Python; on some Linux distributions install the `python3-tk` package).
-
-1. Clone/download the repository onto the laptop.
-2. Install [Tailscale](https://tailscale.com/download) on that laptop and sign in. Tailscale Funnel is available on its Free plan; it provides a stable `*.ts.net` address without buying a domain. The first Funnel activation requires browser/admin approval. Funnel is a public endpoint, so keep the app's strong login and do not share the URL unnecessarily.
-3. Run the setup wizard:
-   - Windows: double-click `Setup-Windows.bat`
-   - macOS: open `Setup-macOS.command` (if blocked, right-click → Open)
-   - Linux: run `./setup-linux.sh`
-4. Enter the farm name/code, admin name, username and a strong password, your GitHub Pages URL, and a private data-folder location. The wizard creates the SQLite database and hashes the admin password. It stores only the local JWT signing key/database settings in ignored `backend/.env`; the admin password is not written there. The default database folder is outside the GitHub repository.
-5. Start the backend and public tunnel:
-   - Windows: double-click `Start-Windows.bat`
-   - macOS: open `Start-macOS.command`
-   - Linux: run `./start-linux.sh`
-6. Keep the launcher window open while the tracker is in use. On first run, approve Funnel if Tailscale asks. The launcher prints the stable `https://…ts.net` URL, creates a SQLite backup, and writes the URL to the ignored `public-api-url.txt` file.
-
-### C. Connect GitHub Pages to the laptop API
-
-1. In GitHub, open **Settings → Secrets and variables → Actions → Variables → New repository variable**.
-2. Set the variable name to `VFF_API_BASE` and the value to the exact HTTPS Funnel URL printed by the launcher (no trailing slash). This URL is public configuration, not a secret.
-3. In **Actions**, run **Deploy Fresh Tracker frontend to GitHub Pages**. Subsequent frontend changes deploy automatically when pushed to `main`.
-4. Open the Pages URL, choose the farm code, and sign in using the admin account created by the wizard. Create editor/viewer logins in the app's Settings area.
-
-No Cloudflare account, D1 database, GitHub PAT, API token, or paid domain is needed for this laptop-hosted setup. GitHub Pages and Tailscale Funnel are separate services with their own terms/limits.
-
-## Daily use
-
-- Start the laptop, connect it to power and internet, then double-click/click the `Start…` launcher. The public site is usable from any country while this laptop backend and tunnel are running.
-- Shut down/close the launcher at the end of the run window. Entries cannot sync while the laptop is off; other devices will show the server as unavailable. The static Pages site remains online, but the shared database does not.
-- If power or internet drops, remote entry is unavailable until the connection returns. Do not sleep/hibernate the laptop during run hours.
-- The launcher creates a local SQLite backup on each startup and retains the latest 30. Copy backups to an external drive or another trusted location regularly; backups on the same laptop do not protect against laptop failure or theft.
-- Never copy `backend/.env`, the live database, or backups into the GitHub repository. Rotate the JWT signing key only with a planned restart; changing it invalidates active sessions.
-
-## Data volume and performance notes
-
-SQLite can store far more than a small browser-only demo and is backed by your laptop's free disk space. The API uses indexed dates and an incremental change sequence for multi-device sync, including delete propagation. Frontend devices still keep a local cached copy for offline use, so very large complete histories can eventually exceed browser storage or take time on a first sync. If that happens, the next scaling step is server-side date-range/paged reporting rather than making the laptop faster. Do not describe any free hosting plan as unlimited.
-
-## Local-only use
-
-After running the wizard, the API listens on `127.0.0.1:8000`; the laptop's local browser can use it too. For a simple local test without the wizard:
-
-```bash
-export SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
-export ADMIN_USERNAME=admin
-export ADMIN_PASSWORD='choose-a-strong-password'
-export DB_PATH="$HOME/VibrantFreshTrackerData/vibrant.db"
-python3 backend/server.py
-```
-
-Open `http://127.0.0.1:8000`. This direct test does not start a public tunnel.
+A running HTTPS service and internet connection are required for cross-device sync. Offline use keeps data on that device and uploads it when connectivity returns. Avoid hosting SQLite on ephemeral storage: it can lose the database on restart/deploy.
 
 ## Features
 
-- Responsive/mobile-adaptive PWA; installable from supported browsers.
-- Multiple users and farm-scoped admin/editor/viewer roles; admins assign each non-admin account to specific polyhouses per farm. Only assigned PHs and their targets appear in that user's interface and config response; production records, reports and exports are filtered, and the API blocks forged reads/writes. The deployed app waits for the backend to revalidate access before showing cached farm data. Admins retain all-PH access.
-- Settings, farm configuration, user roles, farm membership and PH access changes are admin-only in both UI and API. Existing non-admin accounts receive no PH access on the one-time schema migration until an admin explicitly assigns their areas. New non-admin users likewise receive only the PHs explicitly selected. Packhouse and department data remain farm-wide under their existing role rules because those records are not tied to a PH.
-- Python standard-library API and local SQLite shared source of truth.
-- Incremental multi-device sync and deletion propagation; queued writes retry on reconnect.
-- Polyhouse fertigation Yes/No; EC/pH to three decimals; humidity/temperature at 9 AM, 12 PM and 4 PM.
-- Packhouse, department attendance, date-range reports, CSV/XLSX/PNG/print exports.
-- Sign-in rate limiting, scrypt password hashes, signed expiring session tokens, CORS origin allow-list and local-only backend listener.
+- **Mobile, tablet, desktop and installable PWA** — responsive layout, browser install support, cached app shell for offline startup.
+- **Authentication and roles** — signed, seven-day bearer tokens; admin/editor/viewer permissions; passwords hashed with scrypt; farm-scoped data.
+- **Multi-farm** — create farms, assign accounts to farms through API, switch assigned farms in Settings; each farm's records/config remain separate.
+- **Multi-device sync** — SQLite is the shared source of truth; local-first writes, retry queue and delete tombstones, queued sync only for changed records/config on reconnect and after edits; refresh on app return and every 60 seconds; timestamp-based last-write-wins for colliding edits.
+- **Farm work** — Home dashboard, PH production/attendance/activities/spray, Packhouse process/dispatch/closing/waste/labour, Departments attendance, date-range reports, configurable varieties/departments/pests/pesticides/polyhouses and PH targets.
+- **Exports** — native `.xlsx` workbook (Production, Packhouse, Departments, Activities tabs), CSV, report PNG, and print/save-to-PDF.
+- **Security and durability basics** — no client-supplied farm ID is trusted without membership verification; role checks in the backend; SQLite WAL; persistent-volume deployment template; health-check endpoint.
 
-## Test
+## Run locally
+
+Python 3.10+; no pip installs needed.
 
 ```bash
-python3 -m py_compile backend/server.py backend/setup_wizard.py backend/launch.py backend/backup.py tests/stress_test.py
+cd virant-fresh-tracker
+export SECRET="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export ADMIN_USERNAME=admin
+export ADMIN_PASSWORD='choose-a-long-unique-password'
+export DB_PATH="$PWD/backend/virant.db"
+export PORT=8000
+python3 backend/server.py
+```
+
+Open <http://localhost:8000>. If `ADMIN_PASSWORD` is omitted, the server creates and prints a one-time random admin password on first database initialization. Set `DEMO_USERS=1` only for local testing to add `supervisor / farm123` and `viewer / farm123` accounts.
+
+## Deploy from GitHub (single service, persistent data)
+
+1. Create a private GitHub repository and push this folder (do not commit `.env` or database files).
+2. In Render, choose **New → Blueprint**, connect the GitHub repository and select its `render.yaml`.
+3. The blueprint provisions one Docker web service and a persistent disk. Set a strong `ADMIN_PASSWORD` in the service's environment (use a unique secret, not the local demo values). `SECRET` is generated by Render. Deploy.
+4. Open the service URL; sign in as `admin` using the configured password. The initial farm is `Virant Fresh Farms LLP · VFF`.
+5. Keep the persistent disk attached and back it up regularly. For operational environments, configure a scheduled SQLite backup and test restore before relying on it for production records.
+
+The blueprint uses Render's persistent-disk service plan. GitHub Pages alone is not a valid deployment for this app because it cannot run the API or shared database. A Docker host/VPS with persistent storage works too:
+
+```bash
+cp .env.example .env        # edit SECRET and ADMIN_PASSWORD
+# docker compose reads .env and persists SQLite in the named tracker-data volume
+docker compose up -d --build
+```
+
+## Stress and integration tests
+
+No external libraries required:
+
+```bash
 python3 tests/stress_test.py
 ```
 
-The integration suite exercises role access, data isolation, CORS preflight, incremental snapshots/deletions, environmental fields, multiple devices, a 50-client read burst and 500 concurrent record writes. A passing local suite is not the same as a verified public deployment; this repository has not been deployed to your GitHub/Tailscale accounts from this workspace.
+The test launches an isolated server/database and checks the PWA shell, mobile/tablet/desktop responsive breakpoints, login/token auth, role enforcement, date filtering, deletes, last-write-wins, multi-farm isolation and access assignment. It also simulates two separately authenticated devices reading each other's writes, runs a **50-client simultaneous read burst**, then performs **500 concurrent record upserts from 10 workers**. CI builds the Docker image on every push/PR (`.github/workflows/test.yml`). The included API/integration stress test passed in this workspace; a real physical-device/browser visual QA run was not available here.
+
+## Backend API
+
+Base URL is the app's own origin; no CORS proxy or separate API host is needed.
+
+- `POST /api/auth/login` — `{username,password,farm_code}`
+- `GET /api/public/farms` — public sign-in farm picker
+- `GET/POST /api/farms`; `PUT/DELETE /api/farms/{id}`
+- `GET/PUT /api/config`
+- `GET /api/daily-records?start_date=&end_date=&polyhouse=`; `POST /api/daily-records/sync`; `DELETE /api/daily-records/{id}`
+- Same list/sync/delete pattern for `/api/packing-reports` and `/api/department-attendance`
+- `GET/POST /api/users`; `DELETE /api/users/{username}`; `PUT /api/users/{username}/farms|roles`
+- `GET /api/health`
+
+Protected requests use `Authorization: Bearer <token>` and `X-Farm-Id: <farm id>`. The backend validates farm membership before accepting that scope.
+
+## Project files
+
+- `index.html` — responsive frontend, local-first storage, API client and exports
+- `backend/server.py` — standard-library HTTP API, SQLite schema/migrations-by-create, auth and initial seed
+- `manifest.webmanifest`, `sw.js`, `icon.svg` — installable/offline PWA assets
+- `Dockerfile`, `docker-compose.yml`, `.env.example`, `render.yaml` — deployment templates
+- `tests/stress_test.py` — API/concurrency/integration stress test
+- `.github/workflows/test.yml` — CI tests + container build

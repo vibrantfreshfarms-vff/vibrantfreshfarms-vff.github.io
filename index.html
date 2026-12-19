@@ -6,10 +6,9 @@
 <meta name="theme-color" content="#8FAF20">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<script src="./api-config.js"></script>
-<title>Vibrant Fresh Farms — Fresh Tracker</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Virant Fresh Farms — Fresh Tracker</title>
 <style>
 :root{
   --surface:#FCFAF6; --onSurface:#2D2926; --surfaceSecondary:#F3EFE8; --surfaceTertiary:#EDE7DE;
@@ -155,14 +154,13 @@ nav.tabs button .tic{font-size:20px;line-height:1}
     <div class="logo-badge">
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 6 9 3 5 3c0 4 3 7 7 7z"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M5 22h14"/></svg>
     </div>
-    <h1>Vibrant Fresh Farms LLP</h1>
+    <h1>Virant Fresh Farms LLP</h1>
     <p class="sub">Sign in with the account given by your farm admin.</p>
     <div class="error-msg" id="loginError"></div>
-    <div class="field"><label>Farm</label><select id="loginFarm"><option value="VFF">Vibrant Fresh Farms LLP · VFF</option></select></div>
+    <div class="field"><label>Farm</label><select id="loginFarm"><option value="VFF">Virant Fresh Farms LLP · VFF</option></select></div>
     <div class="field"><label>Username</label><input id="loginUser" placeholder="e.g. admin" autocomplete="username"></div>
     <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
     <button class="btn" id="loginBtn">Sign in</button>
-    <button class="btn secondary" id="offlineDemoBtn" style="display:none;margin-top:8px" type="button">Open local demo · no server</button>
     <div class="demo-box">
       <b>Deployed server:</b> sign in with the account provided by your farm administrator.<br>
       Local/offline preview accounts only: <code>admin</code> / <code>admin123</code>,
@@ -177,7 +175,7 @@ nav.tabs button .tic{font-size:20px;line-height:1}
   <header class="top">
     <div class="logo-sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"><path d="M12 22V10"/><path d="M12 10C12 6 9 3 5 3c0 4 3 7 7 7z"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/></svg></div>
     <div>
-      <div class="farmline" id="hdrFarm">Vibrant Fresh Farms LLP · VFF</div>
+      <div class="farmline" id="hdrFarm">Virant Fresh Farms LLP · VFF</div>
       <h2>Farm pulse</h2>
       <div class="userline" id="hdrUser">—</div>
     </div>
@@ -258,7 +256,6 @@ nav.tabs button .tic{font-size:20px;line-height:1}
           <button class="chip preset" data-preset="30">Last 30 days</button>
           <button class="chip preset" data-preset="all">All time</button>
         </div>
-        <div class="field" style="margin-top:10px;max-width:360px"><label for="repPhFilter">Polyhouse filter</label><select id="repPhFilter" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);color:var(--onSurface)"></select></div>
         <div class="range-row" style="margin-top:10px">
           <label class="caption">From <input type="date" id="repFrom"></label>
           <label class="caption">To <input type="date" id="repTo"></label>
@@ -344,20 +341,6 @@ nav.tabs button .tic{font-size:20px;line-height:1}
         <div class="form-grid" id="menAct"></div>
         <div class="eyebrow" style="margin:16px 0 8px">Women activity %</div>
         <div class="form-grid" id="womenAct"></div>
-        <div class="eyebrow" style="margin:16px 0 8px">Fertigation &amp; climate readings</div>
-        <div class="form-grid">
-          <div class="field"><label for="fertigation">Fertigation</label><select id="fertigation"><option value="">Not recorded</option><option value="yes">Yes</option><option value="no">No</option></select></div>
-          <div class="field"><label for="ecValue">EC · up to 3 decimals</label><input id="ecValue" type="number" min="0" max="99.999" step="0.001" inputmode="decimal" placeholder="e.g. 1.234"></div>
-          <div class="field"><label for="phValue">pH · up to 3 decimals</label><input id="phValue" type="number" min="0" max="14" step="0.001" inputmode="decimal" placeholder="e.g. 6.789"></div>
-        </div>
-        <div class="form-grid" style="margin-top:8px">
-          <div class="field"><label>9:00 AM · Humidity (%)</label><input id="humidity0900" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0–100%"></div>
-          <div class="field"><label>9:00 AM · Temperature (°C)</label><input id="temperature0900" type="number" min="-10" max="60" step="0.1" inputmode="decimal" placeholder="°C"></div>
-          <div class="field"><label>12:00 PM · Humidity (%)</label><input id="humidity1200" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0–100%"></div>
-          <div class="field"><label>12:00 PM · Temperature (°C)</label><input id="temperature1200" type="number" min="-10" max="60" step="0.1" inputmode="decimal" placeholder="°C"></div>
-          <div class="field"><label>4:00 PM · Humidity (%)</label><input id="humidity1600" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0–100%"></div>
-          <div class="field"><label>4:00 PM · Temperature (°C)</label><input id="temperature1600" type="number" min="-10" max="60" step="0.1" inputmode="decimal" placeholder="°C"></div>
-        </div>
         <div class="eyebrow" style="margin:16px 0 8px">Spray</div>
         <div class="form-grid">
           <div class="field"><label>Pest name</label><select id="sprayPest"></select></div>
@@ -399,7 +382,7 @@ nav.tabs button .tic{font-size:20px;line-height:1}
 <!-- SETTINGS MODAL -->
 <div class="modal-bg" id="settingsModal">
   <div class="modal">
-    <div class="section-head"><div><h3>⚙️ Settings</h3><div class="caption">Admin-only farm settings, lists, targets, user roles and polyhouse access.</div></div><button class="icon-btn" id="closeSettings">✕</button></div>
+    <div class="section-head"><div><h3>⚙️ Settings</h3><div class="caption">Farm profile, lists, targets &amp; users (admin).</div></div><button class="icon-btn" id="closeSettings">✕</button></div>
     <div class="eyebrow">Active farm</div>
     <div class="field"><label>Switch farm (your data stays separate)</label><select id="activeFarmSelect"></select></div>
     <div class="form-grid">
@@ -431,7 +414,6 @@ nav.tabs button .tic{font-size:20px;line-height:1}
       <div class="field"><label>New password</label><input id="newUserPass" placeholder="password"></div>
       <div class="field"><label>Display name</label><input id="newUserDisplay" placeholder="Full name"></div>
       <div class="field"><label>Role</label><select id="newUserRole"><option value="viewer">Viewer (read-only)</option><option value="editor">Editor</option><option value="admin">Admin</option></select></div>
-      <div class="field" style="grid-column:1/-1"><label>Polyhouse access on active farm</label><select id="newUserPolyhouses" multiple size="5" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--onSurface)"></select><div class="caption">Choose one or more PHs for this user (Ctrl-click on Windows). Admins automatically have access to every PH.</div></div>
     </div>
     <button class="btn secondary" id="addUser">Add user</button>
     <div class="eyebrow" style="margin-top:20px">Data</div>
@@ -446,10 +428,10 @@ nav.tabs button .tic{font-size:20px;line-height:1}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ Vibrant Fresh Tracker — Rebuilt (single-file, offline-first) ============ */
+/* ============ Virant Fresh Tracker — Rebuilt (single-file, offline-first) ============ */
 const LS_KEY = "vff_rebuild_v1", UI_KEY = "vff_ui_state";
 const AUTH_KEY = "vff_auth_session", PENDING_KEY = "vff_pending_sync", DELETES_KEY = "vff_pending_deletes", QUEUE_KEY = "vff_sync_queue";
-const API_BASE = String(window.VFF_API_BASE||"").trim().replace(/\/$/,""); // GitHub Pages frontend -> laptop API through HTTPS Funnel.
+const API_BASE = ""; // Same-origin: backend serves both the UI and API.
 let apiOnline = false, syncTimer = null, syncing = false;
 const POLYHOUSES = Array.from({length:20},(_,i)=>"PH"+(i+1));
 const VARIETIES = ["Red","Avalanche","Revival","Jumeliya","Gold Strike","Blonde Beauty","Rockstar","Peach Avalanche","Hot Shot","Sweet Avalanche","Karanja","Purple"];
@@ -457,7 +439,6 @@ const MEN_ACTIVITIES = ["Hosing","Drenching"];
 const WOMEN_ACTIVITIES = ["Disbudding","Weeding","Cutting","Bending"];
 const DEPARTMENTS = ["Packhouse Men","Packhouse Female","Maintenance","Irrigation","Electrician","Canteen","Security Day","Supervisor","Store","MP Men","MP Women"];
 const WASTE_REASONS = ["Transit Breakage","Drooping","Mites","Deleafing Breakage","Thrips","Caterpillar"];
-const ENV_TIMES=[{key:"09:00",suffix:"0900",label:"9:00 AM"},{key:"12:00",suffix:"1200",label:"12:00 PM"},{key:"16:00",suffix:"1600",label:"4:00 PM"}];
 const DEFAULT_CONFIG = {polyhouses:[...POLYHOUSES], departments:[...DEPARTMENTS], varieties:[...VARIETIES],
   pests:["Thrips","Mites","Aphids","Caterpillar","Powdery Mildew","Botrytis"],
   pesticides:["Abamectin","Spinosad","Imidacloprid","Sulphur","Mancozeb"], targets:{}};
@@ -489,7 +470,6 @@ function seedData(){
         men_activity:{Hosing:rnd(0,100),Drenching:rnd(0,100)},
         women_activity:{Disbudding:rnd(0,100),Weeding:rnd(0,100),Cutting:rnd(0,100),Bending:rnd(0,100)},
         spray:{pest_name: Math.random()<.25?DEFAULT_CONFIG.pests[rnd(0,5)]:"", pesticide_used: Math.random()<.25?DEFAULT_CONFIG.pesticides[rnd(0,4)]:""},
-        environment:{fertigation:rnd(0,1)?"yes":"no",ec:(1+rnd(0,800)/1000).toFixed(3),ph:(6+rnd(0,999)/1000).toFixed(3),readings:{"09:00":{humidity:rnd(60,90),temperature:rnd(180,260)/10},"12:00":{humidity:rnd(45,80),temperature:rnd(240,330)/10},"16:00":{humidity:rnd(50,85),temperature:rnd(210,290)/10}}},
         updated_at:new Date().toISOString() };
       records.push(rec);
     }
@@ -509,26 +489,23 @@ function seedData(){
 
 function defaultState(){
   const s = seedData();
-  return { session:null, farms:[], farm:{name:"Vibrant Fresh Farms LLP", code:"VFF", accent:"leaf", theme:"light"},
+  return { session:null, farms:[], farm:{name:"Virant Fresh Farms LLP", code:"VFF", accent:"leaf", theme:"light"},
     config: JSON.parse(JSON.stringify(DEFAULT_CONFIG)),
-    records:s.records, packing:s.packing, dept:s.dept, allowedPolyhouses:null,
+    records:s.records, packing:s.packing, dept:s.dept,
     users:[ {username:"admin",password:"admin123",name:"Farm Admin",role:"admin"},
             {username:"supervisor",password:"farm123",name:"Supervisor",role:"editor"},
             {username:"viewer",password:"farm123",name:"Viewer",role:"viewer"} ],
-    ui:{ date:todayKey(), ph:"PH1", tab:"home", repFrom:shiftDate(todayKey(),-6), repTo:todayKey(), repPh:"all" } };
+    ui:{ date:todayKey(), ph:"PH1", tab:"home", repFrom:shiftDate(todayKey(),-6), repTo:todayKey() } };
 }
 let S;
 try{ S = JSON.parse(localStorage.getItem(LS_KEY)) || defaultState(); }catch(e){ S = defaultState(); }
 if(!S.config) S = defaultState();
 try{const ui=JSON.parse(localStorage.getItem(UI_KEY)||"null");if(ui)S.ui=Object.assign(S.ui||{},ui);}catch(e){}
-if(!S.ui)S.ui={};if(!S.ui.repPh)S.ui.repPh="all";
-function safeGet(key){try{return localStorage.getItem(key);}catch(e){return null;}}
-function safeSet(key,value){try{localStorage.setItem(key,value);return true;}catch(e){return false;}}
-function saveUiState(){safeSet(UI_KEY,JSON.stringify(S.ui||{}));}
+function saveUiState(){try{localStorage.setItem(UI_KEY,JSON.stringify(S.ui||{}));}catch(e){}}
 function save(){
-  if(!safeSet(LS_KEY,JSON.stringify(S)))toast("Browser storage is unavailable or full; changes may not persist here.");
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e) { toast("Device storage is full — export a backup."); }
   // UI navigation/date changes are local-only; only queue explicit data edits.
-  if(authSession() && S.session && safeGet(PENDING_KEY)==="1"){ 
+  if(authSession() && S.session && localStorage.getItem(PENDING_KEY)==="1"){
     if(apiOnline && navigator.onLine){ const t=$("syncText"); if(t){ t.textContent="Sync queued…"; } clearTimeout(syncTimer); syncTimer=setTimeout(syncToServer, 900); }
     else markSynced("Offline · saved here");
   } else if(!authSession()) markSynced("On this device");
@@ -538,7 +515,7 @@ function authSession(){ try{return JSON.parse(localStorage.getItem(AUTH_KEY)||"n
 function readQueue(){try{const q=JSON.parse(localStorage.getItem(QUEUE_KEY)||"{}");return {daily:q.daily||{},packing:q.packing||{},dept:q.dept||{},config:!!q.config};}catch(e){return {daily:{},packing:{},dept:{},config:false};}}
 function queueRecord(resource,record){try{const q=readQueue(),key=String(record.id||record.date);q[resource][key]=record;localStorage.setItem(QUEUE_KEY,JSON.stringify(q));localStorage.setItem(PENDING_KEY,"1");}catch(e){toast("Could not queue sync; export a backup.");}}
 function queueConfig(){try{const q=readQueue();q.config=true;localStorage.setItem(QUEUE_KEY,JSON.stringify(q));localStorage.setItem(PENDING_KEY,"1");}catch(e){}}
-function queueDelete(resource,id,polyhouse){try{const d=JSON.parse(localStorage.getItem(DELETES_KEY)||"[]");d.push({resource,id:String(id),...(polyhouse?{polyhouse}: {})});localStorage.setItem(DELETES_KEY,JSON.stringify(d));const q=readQueue();delete q[resource][String(id)];localStorage.setItem(QUEUE_KEY,JSON.stringify(q));localStorage.setItem(PENDING_KEY,"1");}catch(e){}}
+function queueDelete(resource,id){try{const d=JSON.parse(localStorage.getItem(DELETES_KEY)||"[]");d.push({resource,id:String(id)});localStorage.setItem(DELETES_KEY,JSON.stringify(d));const q=readQueue();delete q[resource][String(id)];localStorage.setItem(QUEUE_KEY,JSON.stringify(q));localStorage.setItem(PENDING_KEY,"1");}catch(e){}}
 async function flushDeletes(){const d=JSON.parse(localStorage.getItem(DELETES_KEY)||"[]");for(const x of d){const base={daily:"/api/daily-records/",packing:"/api/packing-reports/",dept:"/api/department-attendance/"}[x.resource];if(base)await apiFetch(base+encodeURIComponent(x.id),{method:"DELETE"});}localStorage.removeItem(DELETES_KEY);}
 function apiFetch(path, opts={}){
   const a=authSession(); const headers=Object.assign({"Content-Type":"application/json"}, opts.headers||{});
@@ -550,42 +527,23 @@ async function serverLogin(username,password,farmCode){
   let data={};try{data=await r.json();}catch(e){}
   if(!r.ok){const er=new Error(data.detail||"Sign in failed");er.status=r.status;throw er;}
   const farm=(data.farms||[]).find(f=>f.id===data.active_farm_id)||(data.farms||[])[0]||{};
-  const oldAuth=authSession(),lastSyncByFarm=oldAuth&&oldAuth.user?.username===data.user.username?oldAuth.lastSyncByFarm||{}:{};
-  const auth={token:data.token,farmId:data.active_farm_id||farm.id,user:data.user,lastSyncByFarm}; localStorage.setItem(AUTH_KEY,JSON.stringify(auth));
+  const auth={token:data.token,farmId:data.active_farm_id||farm.id,user:data.user}; localStorage.setItem(AUTH_KEY,JSON.stringify(auth));
   apiOnline=true; S.farms=data.farms||[]; S.session={username:data.user.username,name:data.user.name,role:data.user.role};
-  S.allowedPolyhouses=Array.isArray(data.allowed_polyhouses)?data.allowed_polyhouses:null;
   if(farm.name) S.farm.name=farm.name; if(farm.code) S.farm.code=farm.code; if(farm.accent) S.farm.accent=farm.accent;
   await pullFromServer(); markSynced("Synced ✓");
 }
 async function pullFromServer(){
   if(!authSession()) return;
   try{
-    const a=authSession(),cursor=a.lastSyncByFarm?.[a.farmId],qs=cursor?"?since="+encodeURIComponent(cursor):"";
-    let snap;
-    try{snap=await apiFetch("/api/snapshot"+qs);}
-    catch(e){if(e.status!==404)throw e;const [records,packing,dept,config,farms,users]=await Promise.all([apiFetch("/api/daily-records"),apiFetch("/api/packing-reports"),apiFetch("/api/department-attendance"),apiFetch("/api/config"),apiFetch("/api/farms"),S.session&&S.session.role==="admin"?apiFetch("/api/users"):Promise.resolve(S.users||[])]);snap={records,packing,dept,config,farms,users,deleted:[],full:true,server_time:new Date().toISOString()};}
-    if(snap.role&&S.session){S.session.role=snap.role;renderHeader();}
-    if(Array.isArray(snap.allowed_polyhouses)){
-      const allowed=new Set(snap.allowed_polyhouses.map(String)),oldById=new Map((S.records||[]).map(r=>[String(r.id||r.date),r]));
-      S.allowedPolyhouses=[...allowed];S.records=(S.records||[]).filter(r=>allowed.has(String(r.polyhouse)));
-      const pending=readQueue();for(const [id,r] of Object.entries(pending.daily||{}))if(!allowed.has(String(r.polyhouse)))delete pending.daily[id];
-      if(S.session&&S.session.role!=="admin")pending.config=false;
-      if(S.session&&S.session.role==="viewer"){pending.daily={};pending.packing={};pending.dept={};}
-      safeSet(QUEUE_KEY,JSON.stringify(pending));
-      let deletes=JSON.parse(localStorage.getItem(DELETES_KEY)||"[]").filter(d=>d.resource!=="daily"||allowed.has(String(d.polyhouse||oldById.get(String(d.id))?.polyhouse||"")));
-      if(S.session&&S.session.role==="viewer")deletes=[];
-      safeSet(DELETES_KEY,JSON.stringify(deletes));
-      const hasPending=["daily","packing","dept"].some(k=>Object.keys(pending[k]||{}).length)||pending.config||deletes.length;
-      if(hasPending)safeSet(PENDING_KEY,"1");else localStorage.removeItem(PENDING_KEY);
-    }else if(snap.allowed_polyhouses===null)S.allowedPolyhouses=null;
+    const [records,packing,dept,config,farms,users]=await Promise.all([
+      apiFetch("/api/daily-records"),apiFetch("/api/packing-reports"),apiFetch("/api/department-attendance"),apiFetch("/api/config"),apiFetch("/api/farms"),S.session&&S.session.role==="admin"?apiFetch("/api/users"):Promise.resolve(S.users||[])
+    ]);
     const q=readQueue(), dels=JSON.parse(localStorage.getItem(DELETES_KEY)||"[]");
-    const merge=(remote,local,resource,full)=>{const map=new Map((full?[]:(local||[])).map(x=>[String(x.id||x.date),x]));for(const d of snap.deleted||[])if(d.resource===resource)map.delete(String(d.id));for(const x of remote||[])map.set(String(x.id||x.date),x);for(const [id,x] of Object.entries(q[resource]||{}))map.set(id,x);for(const d of dels)if(d.resource===resource)map.delete(String(d.id));return [...map.values()];};
-    S.records=merge(snap.records,S.records,"daily",snap.full); S.packing=merge(snap.packing,S.packing,"packing",snap.full); S.dept=merge(snap.dept,S.dept,"dept",snap.full);
-    if(snap.config!==null&&snap.config!==undefined&&!q.config)S.config=Object.assign({},DEFAULT_CONFIG,snap.config);else if(!S.config)S.config=JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-    S.farms=snap.farms||S.farms||[]; if(S.session&&S.session.role==="admin")S.users=snap.users||S.users||[];
-    const farm=S.farms.find(f=>f.id===a.farmId)||S.farms[0]; if(farm){S.farm.name=farm.name;S.farm.code=farm.code;S.farm.accent=farm.accent||S.farm.accent;}
-    if(snap.server_time){a.lastSyncByFarm=a.lastSyncByFarm||{};a.lastSyncByFarm[a.farmId]=snap.server_time;safeSet(AUTH_KEY,JSON.stringify(a));}
-    apiOnline=true; safeSet(LS_KEY,JSON.stringify(S)); markSynced("Synced ✓");
+    const merge=(remote,local,resource)=>{const map=new Map((remote||[]).map(x=>[String(x.id||x.date),x]));for(const [id,x] of Object.entries(q[resource]||{}))map.set(id,x);for(const d of dels)if(d.resource===resource)map.delete(String(d.id));return [...map.values()];};
+    S.records=merge(records,S.records,"daily"); S.packing=merge(packing,S.packing,"packing"); S.dept=merge(dept,S.dept,"dept");
+    if(q.config) config=S.config; S.config=Object.assign({},DEFAULT_CONFIG,config); S.users=users||[];
+    S.farms=farms||[]; const a=authSession(), farm=S.farms.find(f=>f.id===a.farmId)||S.farms[0]; if(farm){S.farm.name=farm.name;S.farm.code=farm.code;S.farm.accent=farm.accent||S.farm.accent;}
+    apiOnline=true; localStorage.setItem(LS_KEY,JSON.stringify(S)); markSynced("Synced ✓");
     const focus=document.activeElement, editing=focus&&["INPUT","SELECT","TEXTAREA"].includes(focus.tagName);
     if(S.session&&!document.hidden&&!editing&&$("app").style.display!=="none"){renderHome();renderReports();renderPhList();renderPackList();renderDeptList();}
   }catch(e){apiOnline=false; markSynced("Offline · saved here");}
@@ -608,7 +566,7 @@ async function syncToServer(){
     const hasQueued=["daily","packing","dept"].some(k=>Object.keys(latest[k]||{}).length)||latest.config;
     if(!hasQueued&&!(JSON.parse(localStorage.getItem(DELETES_KEY)||"[]").length))localStorage.removeItem(PENDING_KEY);else localStorage.setItem(PENDING_KEY,"1");
     apiOnline=true; await pullFromServer(); markSynced(hasQueued?"Sync queued…":"Synced ✓");
-  }catch(e){apiOnline=false;if(e.status===403){await pullFromServer();if(apiOnline)toast("Server permissions changed; local access was refreshed.");}else markSynced("Offline · saved here");}
+  }catch(e){apiOnline=false; markSynced("Offline · saved here");}
   finally{syncing=false;}
 }
 // Multi-device convergence: refresh when returning to the app, plus periodic background pull.
@@ -619,14 +577,11 @@ window.addEventListener("online",()=>refreshSync());
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",2600); }
 const canEdit = () => S.session && S.session.role!=="viewer";
 const isAdmin = () => S.session && S.session.role==="admin";
-const assignedPolyhouses = () => isAdmin() ? (S.config.polyhouses||[]) : (Array.isArray(S.allowedPolyhouses)?(S.config.polyhouses||[]).filter(ph=>S.allowedPolyhouses.includes(ph)):[]);
-const canAccessPolyhouse = ph => assignedPolyhouses().includes(String(ph));
 
 /* ---------- LOGIN ---------- */
 function showLogin(){ $("loginWrap").style.display="flex"; $("app").style.display="none"; }
 function showApp(){ $("loginWrap").style.display="none"; $("app").style.display="block"; renderAll(); }
 $("loginBtn").onclick = doLogin;
-$("offlineDemoBtn").onclick=()=>{const u=(S.users||[]).find(x=>x.username.toLowerCase()==="admin")||{name:"Farm Admin",role:"admin"};apiOnline=false;try{localStorage.removeItem(AUTH_KEY);}catch(e){}S.session={username:"admin",name:u.name||"Farm Admin",role:"admin"};save();showApp();toast("Local demo only · data stays on this device");};
 $("loginPass").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
 async function doLogin(){
   const u=$("loginUser").value.trim(), p=$("loginPass").value;
@@ -637,17 +592,15 @@ async function doLogin(){
     await serverLogin(u,p,farmCode);
     err.style.display="none"; save(); showApp(); toast("Welcome, "+S.session.name+" · synced ✓");
   }catch(e){
-    // In the sandboxed file preview the app/API can resolve to a missing route (404)
-    // instead of a network TypeError. Only known local demo accounts may use this fallback;
-    // real server 401/403 responses are always respected.
-    if(!API_BASE && (e instanceof TypeError || !navigator.onLine || location.protocol==="file:" || e.status===404 || e.status===502 || e.status===503)){
+    // If the API is reachable, respect the server's auth decision. Local demo login is only a fallback offline.
+    if(e instanceof TypeError || !navigator.onLine){
       const user=S.users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.password===p);
-      if(user){apiOnline=false;try{localStorage.removeItem(AUTH_KEY);}catch(storageError){} S.session={username:user.username,name:user.name,role:user.role};err.style.display="none";save();showApp();toast("Offline mode · saved on this device");}
+      if(user){apiOnline=false;localStorage.removeItem(AUTH_KEY);S.session={username:user.username,name:user.name,role:user.role};err.style.display="none";save();showApp();toast("Offline mode · saved on this device");}
       else{err.textContent="Server is offline; these credentials are not available in this device's offline cache.";err.style.display="block";}
     }else{err.textContent=e.message||"Sign in failed.";err.style.display="block";}
   }finally{btn.disabled=false;btn.textContent="Sign in";}
 }
-$("logoutBtn").onclick = ()=>{ S.session=null; try{localStorage.removeItem(AUTH_KEY);}catch(e){} save(); showLogin(); };
+$("logoutBtn").onclick = ()=>{ S.session=null; localStorage.removeItem(AUTH_KEY); save(); showLogin(); };
 $("themeBtn").onclick = ()=>{ S.farm.theme = S.farm.theme==="dark"?"light":"dark"; applyTheme(); save(); };
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", S.farm.theme||"light");
@@ -675,17 +628,15 @@ $("todayBtn").onclick=()=>{ S.ui.date=todayKey(); saveUiState(); renderAll(); };
 function renderHome(){
   const date=S.ui.date;
   $("homeDateLabel").textContent=fmtDate(date);
-  const visiblePhs=assignedPolyhouses();
-  const day=S.records.filter(r=>r.date===date&&canAccessPolyhouse(r.polyhouse));
+  const day=S.records.filter(r=>r.date===date);
   const stems=day.reduce((a,r)=>a+sumProd(r),0);
   const men=day.reduce((a,r)=>a+num(r.men_attendance),0);
   const women=day.reduce((a,r)=>a+num(r.women_attendance),0);
   $("statStems").textContent=fmtN(stems); $("statMen").textContent=fmtN(men); $("statWomen").textContent=fmtN(women);
-  $("phPulseCaption").textContent = day.length+" of "+visiblePhs.length+" assigned polyhouses logged for this day";
+  $("phPulseCaption").textContent = day.length+" of "+S.config.polyhouses.length+" logged for this day";
   const grid=$("phGrid"); grid.innerHTML="";
   let metCount=0;
-  if(!visiblePhs.length)grid.innerHTML='<div class="empty">No polyhouses assigned. Ask an administrator to grant access.</div>';
-  visiblePhs.forEach(ph=>{
+  S.config.polyhouses.forEach(ph=>{
     const rec=day.find(r=>r.polyhouse===ph);
     const tile=document.createElement("div");
     const target=num(S.config.targets[ph]);
@@ -714,35 +665,19 @@ function renderHome(){
 }
 
 /* ---------- PH ENTRY ---------- */
-function emptyEnvironment(){return {fertigation:"",ec:"",ph:"",readings:{"09:00":{humidity:"",temperature:""},"12:00":{humidity:"",temperature:""},"16:00":{humidity:"",temperature:""}}};}
-function loadEnvironmentInputs(){
-  const e=phForm.environment||(phForm.environment=emptyEnvironment());
-  if(!e.readings)e.readings=emptyEnvironment().readings;
-  $("fertigation").value=e.fertigation||""; $("ecValue").value=e.ec??""; $("phValue").value=e.ph??"";
-  $("fertigation").onchange=()=>{e.fertigation=$("fertigation").value;};
-  $("ecValue").oninput=()=>{e.ec=$("ecValue").value;}; $("phValue").oninput=()=>{e.ph=$("phValue").value;};
-  ENV_TIMES.forEach(t=>{const r=e.readings[t.key]||(e.readings[t.key]={humidity:"",temperature:""}),h=$("humidity"+t.suffix),temp=$("temperature"+t.suffix);h.value=r.humidity??"";temp.value=r.temperature??"";h.oninput=()=>{r.humidity=h.value;};temp.oninput=()=>{r.temperature=temp.value;};});
-}
-let phForm = { men:0, women:0, production:[], men_activity:{}, women_activity:{}, spray:{pest_name:"",pesticide_used:""}, environment:emptyEnvironment() };
+let phForm = { men:0, women:0, production:[], men_activity:{}, women_activity:{}, spray:{pest_name:"",pesticide_used:""} };
 function loadPhForm(){
-  const visible=assignedPolyhouses();
-  if(!visible.length){$("varietyRows").innerHTML='<div class="empty">No polyhouses assigned. Ask an administrator to grant access.</div>';return;}
-  if(!visible.includes(S.ui.ph))S.ui.ph=visible[0];
   const rec=S.records.find(r=>r.date===S.ui.date && r.polyhouse===S.ui.ph);
-  phForm = rec ? JSON.parse(JSON.stringify(rec)) : { men_attendance:0, women_attendance:0, production:{}, men_activity:{}, women_activity:{}, spray:{pest_name:"",pesticide_used:""}, environment:emptyEnvironment() };
+  phForm = rec ? JSON.parse(JSON.stringify(rec)) : { men_attendance:0, women_attendance:0, production:{}, men_activity:{}, women_activity:{}, spray:{pest_name:"",pesticide_used:""} };
   if(!phForm.production) phForm.production={};
-  if(!phForm.environment)phForm.environment=emptyEnvironment();
   $("phDate").value=S.ui.date;
   $("menVal").textContent=num(phForm.men_attendance); $("womenVal").textContent=num(phForm.women_attendance);
-  renderVarietyRows(); renderActivityInputs(); renderSprayOptions(); loadEnvironmentInputs();
+  renderVarietyRows(); renderActivityInputs(); renderSprayOptions();
   updateProdTotal();
 }
 function renderPhChips(){
   const c=$("phChips"); c.innerHTML="";
-  const visible=assignedPolyhouses();
-  if(!visible.length){c.innerHTML='<span class="caption">No polyhouses assigned · ask an administrator</span>';return;}
-  if(!visible.includes(S.ui.ph))S.ui.ph=visible[0];
-  visible.forEach(ph=>{
+  S.config.polyhouses.forEach(ph=>{
     const b=document.createElement("button"); b.className="chip"+(ph===S.ui.ph?" active":""); b.textContent=ph;
     b.onclick=()=>{ S.ui.ph=ph; saveUiState(); renderPhChips(); loadPhForm(); renderPhList(); };
     c.appendChild(b);
@@ -783,34 +718,26 @@ function renderSprayOptions(){
   $("sprayPestc").innerHTML='<option value="">None</option>'+S.config.pesticides.map(p=>'<option '+(phForm.spray.pesticide_used===p?"selected":"")+'>'+esc(p)+'</option>').join("");
 }
 $("phDate").onchange=e=>{ S.ui.date=e.target.value||todayKey(); saveUiState(); loadPhForm(); renderPhList(); };
-function validEnvNumber(value,min,max,places){if(value===undefined||value===null||String(value).trim()==="")return true;const s=String(value).trim(),match=s.match(/^-?\d+(?:\.(\d+))?$/);if(!match||((match[1]||"").length>places))return false;const n=Number(s);return Number.isFinite(n)&&n>=min&&n<=max;}
 $("saveRecord").onclick=()=>{
   if(!canEdit()) return toast("Read-only role — cannot save");
-  if(!canAccessPolyhouse(S.ui.ph))return toast("This polyhouse is not assigned to your account");
   syncVarietyFromDom();
-  const env=phForm.environment||emptyEnvironment(), rd=env.readings||{};
-  if(!validEnvNumber(env.ec,0,99.999,3))return toast("EC must be 0–99.999 (up to 3 decimal places)");
-  if(!validEnvNumber(env.ph,0,14,3))return toast("pH must be 0–14 (up to 3 decimal places)");
-  for(const t of ENV_TIMES){const r=rd[t.key]||{};if(!validEnvNumber(r.humidity,0,100,1))return toast("Humidity at "+t.label+" must be 0–100%");if(!validEnvNumber(r.temperature,-10,60,1))return toast("Temperature at "+t.label+" must be −10 to 60 °C");}
   const rec={ id:S.ui.date+"-"+S.ui.ph, date:S.ui.date, polyhouse:S.ui.ph, production:phForm.production,
     men_attendance:num(phForm.men_attendance), women_attendance:num(phForm.women_attendance),
     men_activity:phForm.men_activity||{}, women_activity:phForm.women_activity||{},
-    spray:{pest_name:$("sprayPest").value, pesticide_used:$("sprayPestc").value},
-    environment:JSON.parse(JSON.stringify(phForm.environment||emptyEnvironment())), updated_at:new Date().toISOString() };
+    spray:{pest_name:$("sprayPest").value, pesticide_used:$("sprayPestc").value}, updated_at:new Date().toISOString() };
   const i=S.records.findIndex(r=>r.id===rec.id);
   if(i>=0) S.records[i]=rec; else S.records.push(rec);
   queueRecord("daily",rec); save(); renderPhList(); toast("Saved ✓ "+rec.polyhouse+" · "+fmtDate(rec.date));
 };
 $("deleteRecord").onclick=()=>{
   if(!canEdit()) return toast("Read-only role");
-  if(!canAccessPolyhouse(S.ui.ph))return toast("This polyhouse is not assigned to your account");
   const id=S.ui.date+"-"+S.ui.ph;
   if(!S.records.find(r=>r.id===id)) return toast("Nothing to delete");
   if(!confirm("Delete record for "+S.ui.ph+" on "+fmtDate(S.ui.date)+"?")) return;
-  S.records=S.records.filter(r=>r.id!==id); if(authSession())queueDelete("daily",id,S.ui.ph); save(); loadPhForm(); renderPhList(); toast("Deleted");
+  S.records=S.records.filter(r=>r.id!==id); if(authSession())queueDelete("daily",id); save(); loadPhForm(); renderPhList(); toast("Deleted");
 };
 function renderPhList(){
-  const list=S.records.filter(r=>canAccessPolyhouse(r.polyhouse)).sort((a,b)=> b.date.localeCompare(a.date)).slice(0,15);
+  const list=[...S.records].sort((a,b)=> b.date.localeCompare(a.date)).slice(0,15);
   $("phList").innerHTML = list.length? list.map(r=>'<div class="list-item"><div><b>'+esc(r.polyhouse)+'</b> · '+fmtDate(r.date)+'<div class="caption">'+fmtN(sumProd(r))+' stems · 👨 '+num(r.men_attendance)+' · 👩 '+num(r.women_attendance)+'</div></div><button class="chip" data-edit-ph="'+esc(r.id)+'">Edit</button></div>').join("")
     : '<div class="empty"><div class="big">🌱</div>No records yet.<br><span class="caption">Records you save will appear here.</span></div>';
   $("phList").querySelectorAll("[data-edit-ph]").forEach(b=> b.onclick=()=>{ const r=S.records.find(x=>x.id===b.dataset.editPh); if(r){ S.ui.ph=r.polyhouse; S.ui.date=r.date; saveUiState(); renderPhChips(); loadPhForm(); window.scrollTo({top:0,behavior:"smooth"}); }});
@@ -913,16 +840,10 @@ document.querySelectorAll(".preset").forEach(b=> b.onclick=()=>{
   const [f,t]=presetRange(b.dataset.preset); S.ui.repFrom=f; S.ui.repTo=t; saveUiState(); renderReports();
 });
 $("repApply").onclick=()=>{ S.ui.repFrom=$("repFrom").value; S.ui.repTo=$("repTo").value; saveUiState(); renderReports(); };
-$("repPhFilter").onchange=e=>{S.ui.repPh=e.target.value||"all";saveUiState();renderReports();};
 function inRange(date){ return date>=S.ui.repFrom && date<=S.ui.repTo; }
-function reportRecordsInRange(){const ph=S.ui.repPh||"all";return S.records.filter(r=>inRange(r.date)&&canAccessPolyhouse(r.polyhouse)&&(ph==="all"||r.polyhouse===ph));}
 function renderReports(){
   $("repFrom").value=S.ui.repFrom; $("repTo").value=S.ui.repTo;
-  const phSelect=$("repPhFilter"), available=assignedPolyhouses();
-  if(S.ui.repPh!=="all"&&!available.includes(S.ui.repPh))S.ui.repPh="all";
-  phSelect.innerHTML='<option value="all">All assigned polyhouses</option>'+available.map(ph=>'<option value="'+esc(ph)+'">'+esc(ph)+'</option>').join("");
-  phSelect.value=S.ui.repPh||"all";
-  const recs=reportRecordsInRange();
+  const recs=S.records.filter(r=>inRange(r.date));
   const packs=S.packing.filter(p=>inRange(p.date));
   const depts=S.dept.filter(d=>inRange(d.date));
   const stems=recs.reduce((a,r)=>a+sumProd(r),0);
@@ -939,9 +860,8 @@ function renderReports(){
   const max=sorted.length?sorted[0][1]:1;
   $("repVariety").innerHTML = sorted.length? sorted.map(([v,q])=>'<div class="bar-row"><span class="name">'+esc(v)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(q/max*100)+'%"></div></div><span class="amt">'+fmtN(q)+'</span></div>').join("") : '<div class="empty">No production in range</div>';
   // PH table
-  const envText=(r,t,k)=>{const v=r.environment?.readings?.[t]?.[k];return v===undefined||v===""?"—":esc(v);};
-  $("repPhTable").innerHTML = "<tr><th>Date</th><th>PH</th><th class='num'>Stems</th><th class='num'>Men</th><th class='num'>Women</th><th>Fertigation</th><th>EC</th><th>pH</th><th>9 AM humidity %</th><th>9 AM temp °C</th><th>Noon humidity %</th><th>Noon temp °C</th><th>4 PM humidity %</th><th>4 PM temp °C</th></tr>" +
-    (recs.length? [...recs].sort((a,b)=>a.date.localeCompare(b.date)||a.polyhouse.localeCompare(b.polyhouse)).slice(0,60).map(r=>"<tr><td>"+fmtDate(r.date)+"</td><td>"+esc(r.polyhouse)+"</td><td class='num'>"+fmtN(sumProd(r))+"</td><td class='num'>"+num(r.men_attendance)+"</td><td class='num'>"+num(r.women_attendance)+"</td><td>"+(r.environment?.fertigation?esc(r.environment.fertigation):"—")+"</td><td>"+(r.environment?.ec?esc(r.environment.ec):"—")+"</td><td>"+(r.environment?.ph?esc(r.environment.ph):"—")+"</td><td>"+envText(r,"09:00","humidity")+"</td><td>"+envText(r,"09:00","temperature")+"</td><td>"+envText(r,"12:00","humidity")+"</td><td>"+envText(r,"12:00","temperature")+"</td><td>"+envText(r,"16:00","humidity")+"</td><td>"+envText(r,"16:00","temperature")+"</td></tr>").join("") : "<tr><td colspan='14'>No records in range</td></tr>");
+  $("repPhTable").innerHTML = "<tr><th>Date</th><th>PH</th><th class='num'>Stems</th><th class='num'>Men</th><th class='num'>Women</th></tr>" +
+    (recs.length? [...recs].sort((a,b)=>a.date.localeCompare(b.date)||a.polyhouse.localeCompare(b.polyhouse)).slice(0,60).map(r=>"<tr><td>"+fmtDate(r.date)+"</td><td>"+esc(r.polyhouse)+"</td><td class='num'>"+fmtN(sumProd(r))+"</td><td class='num'>"+num(r.men_attendance)+"</td><td class='num'>"+num(r.women_attendance)+"</td></tr>").join("") : "<tr><td colspan='5'>No records in range</td></tr>");
   // activity avg
   const avg=(key,act)=>{ const vals=recs.map(r=>r[key]?.[act]).filter(v=>v!==undefined); return vals.length? Math.round(vals.reduce((a,b)=>a+num(b),0)/vals.length):0; };
   $("repActTable").innerHTML="<tr><th>Activity</th><th class='num'>Avg %</th></tr>"+
@@ -960,32 +880,29 @@ function u16(n){return [n&255,(n>>>8)&255];}function u32(n){return [n&255,(n>>>8
 function zipStore(files){const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;for(const [name,text] of files){const nb=enc.encode(name),data=enc.encode(text),crc=crc32(data),local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...nb,...data]);locals.push(local);const central=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nb]);centrals.push(central);offset+=local.length;}const csize=centrals.reduce((a,x)=>a+x.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(csize),...u32(offset),...u16(0)]);return new Blob([...locals,...centrals,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});}
 function downloadBlob(blob,name){const a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 function reportSheets(){
- const R=reportRecordsInRange(), P=S.packing.filter(p=>inRange(p.date)), D=S.dept.filter(d=>inRange(d.date));
- const prod=[["Date","Polyhouse","Variety","Production","Men","Women","Fertigation","EC","pH","9 AM Humidity %","9 AM Temperature C","12 PM Humidity %","12 PM Temperature C","4 PM Humidity %","4 PM Temperature C"]];
- const envCols=r=>{const e=r.environment||{},d=e.readings||{};return [e.fertigation||"",e.ec||"",e.ph||"",d["09:00"]?.humidity??"",d["09:00"]?.temperature??"",d["12:00"]?.humidity??"",d["12:00"]?.temperature??"",d["16:00"]?.humidity??"",d["16:00"]?.temperature??""];};
- R.forEach(r=>{const es=Object.entries(r.production||{});if(!es.length)prod.push([r.date,r.polyhouse,"",0,num(r.men_attendance),num(r.women_attendance),...envCols(r)]);es.forEach(([v,n])=>prod.push([r.date,r.polyhouse,v,num(n),num(r.men_attendance),num(r.women_attendance),...envCols(r)]));});
+ const R=S.records.filter(r=>inRange(r.date)), P=S.packing.filter(p=>inRange(p.date)), D=S.dept.filter(d=>inRange(d.date));
+ const prod=[["Date","Polyhouse","Variety","Production","Men","Women"]];R.forEach(r=>{const es=Object.entries(r.production||{});if(!es.length)prod.push([r.date,r.polyhouse,"",0,num(r.men_attendance),num(r.women_attendance)]);es.forEach(([v,n])=>prod.push([r.date,r.polyhouse,v,num(n),num(r.men_attendance),num(r.women_attendance)]));});
  const pack=[["Date","Process Export","Process Local","Waste Flowers","Above 40cm %","Below 40cm %","Dispatch Export","Dispatch Local","Closing Export","Closing Local","Total Production","Unprocess Stock","Labour Male","Labour Female","Waste Reasons"]];P.forEach(p=>pack.push([p.date,num(p.process_export),num(p.process_local),num(p.waste_flowers),num(p.process_above_40cm),num(p.process_below_40cm),num(p.dispatch_export),num(p.dispatch_local),num(p.closing_export),num(p.closing_local),num(p.total_production),num(p.unprocess_stock),num(p.labour_male),num(p.labour_female),Object.entries(p.waste_reasons||{}).map(([k,v])=>k+": "+v).join("; ")]));
  const deps=[["Date",...S.config.departments,"Total"]];D.forEach(d=>deps.push([d.date,...S.config.departments.map(n=>num((d.departments||{})[n])),Object.values(d.departments||{}).reduce((a,b)=>a+num(b),0)]));
  const acts=[["Date","Polyhouse","Activity","Completion %"]];R.forEach(r=>{Object.entries(r.men_activity||{}).forEach(([k,v])=>acts.push([r.date,r.polyhouse,"Men · "+k,num(v)]));Object.entries(r.women_activity||{}).forEach(([k,v])=>acts.push([r.date,r.polyhouse,"Women · "+k,num(v)]));});
  return [["Production",prod],["Packhouse",pack],["Departments",deps],["Activities",acts]];
 }
-$("exportXlsx").onclick=()=>{const sheets=reportSheets(),enc=new TextEncoder();const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'],["_rels/.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map(([n],i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets></workbook>'],["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'</Relationships>']];sheets.forEach(([,rows],i)=>files.push(["xl/worksheets/sheet"+(i+1)+".xml",sheetXml(rows)]));downloadBlob(zipStore(files),"vibrant-fresh-report-"+S.ui.repFrom+"-to-"+S.ui.repTo+".xlsx");toast("Excel workbook exported ✓");};
+$("exportXlsx").onclick=()=>{const sheets=reportSheets(),enc=new TextEncoder();const files=[["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'],["_rels/.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],["xl/workbook.xml",'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map(([n],i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets></workbook>'],["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'</Relationships>']];sheets.forEach(([,rows],i)=>files.push(["xl/worksheets/sheet"+(i+1)+".xml",sheetXml(rows)]));downloadBlob(zipStore(files),"virant-fresh-report-"+S.ui.repFrom+"-to-"+S.ui.repTo+".xlsx");toast("Excel workbook exported ✓");};
 $("exportPng").onclick=()=>{
  const sums=Array.from($("repSummary").querySelectorAll(".kv")).map(x=>[x.querySelector(".l")?.textContent||"",x.querySelector(".v")?.textContent||""]);
  const tops=Array.from($("repVariety").querySelectorAll(".bar-row")).slice(0,12).map(x=>[x.querySelector(".name")?.textContent||"",x.querySelector(".amt")?.textContent||""]);
- const lines=["VIBRANT FRESH FARMS LLP","Fresh Tracker · Report",S.ui.repFrom+" to "+S.ui.repTo,"",...sums.map(x=>x[0]+": "+x[1]),"","PRODUCTION BY VARIETY",...tops.map(x=>x[0]+"  —  "+x[1])];
+ const lines=["VIRANT FRESH FARMS LLP","Fresh Tracker · Report",S.ui.repFrom+" to "+S.ui.repTo,"",...sums.map(x=>x[0]+": "+x[1]),"","PRODUCTION BY VARIETY",...tops.map(x=>x[0]+"  —  "+x[1])];
  const height=Math.max(440,lines.length*30+60),svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="'+height+'" viewBox="0 0 1000 '+height+'"><rect width="100%" height="100%" fill="#FCFAF6"/><rect x="24" y="24" width="952" height="'+(height-48)+'" rx="24" fill="#fff" stroke="#DDD4CA"/><rect x="24" y="24" width="952" height="100" rx="24" fill="#8FAF20"/><g font-family="Arial,sans-serif" fill="#2D2926">'+lines.map((t,i)=>'<text x="52" y="'+(i<3?62+i*25:156+(i-3)*30)+'" font-size="'+(i===0?28:i===1?17:15)+'" font-weight="'+(i<3?700:400)+'" fill="'+(i<3?"#fff":"#2D2926")+'">'+xmlEsc(t)+'</text>').join("")+'</g></svg>';
- const img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));img.onload=()=>{const c=document.createElement("canvas");c.width=1000;c.height=height;c.getContext("2d").drawImage(img,0,0);c.toBlob(b=>{downloadBlob(b,"vibrant-fresh-report-"+S.ui.repFrom+"-to-"+S.ui.repTo+".png");URL.revokeObjectURL(url);toast("Report image exported ✓");},"image/png");};img.onerror=()=>{URL.revokeObjectURL(url);toast("Image export unavailable in this browser");};img.src=url;
+ const img=new Image(),url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));img.onload=()=>{const c=document.createElement("canvas");c.width=1000;c.height=height;c.getContext("2d").drawImage(img,0,0);c.toBlob(b=>{downloadBlob(b,"virant-fresh-report-"+S.ui.repFrom+"-to-"+S.ui.repTo+".png");URL.revokeObjectURL(url);toast("Report image exported ✓");},"image/png");};img.onerror=()=>{URL.revokeObjectURL(url);toast("Image export unavailable in this browser");};img.src=url;
 };
 $("exportCsv").onclick=()=>{
-  const recs=reportRecordsInRange();
-  let csv="Date,Polyhouse,Variety,Production,Men,Women,Fertigation,EC,pH,9 AM Humidity %,9 AM Temperature C,12 PM Humidity %,12 PM Temperature C,4 PM Humidity %,4 PM Temperature C\n";
-  const environmentCols=r=>{const e=r.environment||{},rd=e.readings||{};return [e.fertigation||"",e.ec||"",e.ph||"",rd["09:00"]?.humidity??"",rd["09:00"]?.temperature??"",rd["12:00"]?.humidity??"",rd["12:00"]?.temperature??"",rd["16:00"]?.humidity??"",rd["16:00"]?.temperature??""];};
-  recs.forEach(r=>{ const e=Object.entries(r.production||{}),base=[r.date,r.polyhouse]; if(e.length===0) csv+=[...base,"",0,num(r.men_attendance),num(r.women_attendance),...environmentCols(r)].join(",")+"\n"; e.forEach(([v,q])=> csv+=[...base,v,num(q),num(r.men_attendance),num(r.women_attendance),...environmentCols(r)].join(",")+"\n"); });
+  const recs=S.records.filter(r=>inRange(r.date));
+  let csv="Date,Polyhouse,Variety,Production,Men,Women\n";
+  recs.forEach(r=>{ const e=Object.entries(r.production||{}); if(e.length===0) csv+=r.date+","+r.polyhouse+",,0,"+num(r.men_attendance)+","+num(r.women_attendance)+"\n"; e.forEach(([v,q])=> csv+=r.date+","+r.polyhouse+","+v+","+num(q)+","+num(r.men_attendance)+","+num(r.women_attendance)+"\n"); });
   csv+="\nPacking\nDate,Process Export,Process Local,Waste,Dispatch Export,Dispatch Local,Closing Export,Closing Local,Labour Male,Labour Female\n";
   S.packing.filter(p=>inRange(p.date)).forEach(p=> csv+=[p.date,p.process_export,p.process_local,p.waste_flowers,p.dispatch_export,p.dispatch_local,p.closing_export,p.closing_local,p.labour_male,p.labour_female].join(",")+"\n");
   const blob=new Blob([csv],{type:"text/csv"}); const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download="vibrant-fresh-report-"+S.ui.repFrom+"-to-"+S.ui.repTo+".csv"; a.click(); URL.revokeObjectURL(a.href);
+  a.href=URL.createObjectURL(blob); a.download="virant-fresh-report-"+S.ui.repFrom+"-to-"+S.ui.repTo+".csv"; a.click(); URL.revokeObjectURL(a.href);
   toast("CSV exported ✓ (opens in Excel)");
 };
 $("printPdf").onclick=()=> window.print();
@@ -1026,31 +943,21 @@ function renderTargets(){
   w.querySelectorAll("input").forEach(i=> i.oninput=()=>{ S.config.targets[i.dataset.target]=num(i.value); });
 }
 function renderUsers(){
-  const farms=S.farms||[], activeFarm=authSession()?.farmId;
-  const phs=S.config.polyhouses||[];
-  $("usersList").innerHTML=(S.users||[]).map(u=>{
-    const member=(u.farm_ids||[]).includes(activeFarm);
-    const phControl=u.role==="admin"?'<div class="caption" style="margin-top:6px">Polyhouse access: all PHs (admin)</div>':!member?'<div class="caption" style="margin-top:6px">Assign this user to the active farm first.</div>':'<label class="caption" style="display:block;margin-top:6px">Polyhouse access on active farm (Ctrl-click for multiple)</label><select multiple size="'+Math.max(2,Math.min(5,phs.length))+'" data-user-polyhouses="'+esc(u.username)+'" style="width:100%;max-width:330px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--onSurface)">'+phs.map(ph=>'<option value="'+esc(ph)+'" '+((u.polyhouses||[]).includes(ph)?'selected':'')+'>'+esc(ph)+'</option>').join("")+'</select>';
-    return '<div class="list-item" style="align-items:flex-start"><div style="flex:1;min-width:180px"><b>'+esc(u.username)+'</b> · '+esc(u.name)+'<label class="caption" style="display:block;margin-top:5px">Role <select data-user-role="'+esc(u.username)+'" style="margin-left:5px;padding:5px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--onSurface)"><option value="viewer" '+(u.role==="viewer"?'selected':'')+'>Viewer</option><option value="editor" '+(u.role==="editor"?'selected':'')+'>Editor</option><option value="admin" '+(u.role==="admin"?'selected':'')+'>Admin</option></select></label>'+(authSession()?'<label class="caption" style="display:block;margin-top:6px">Farm access (Ctrl/Cmd-click for multiple)</label><select multiple size="'+Math.max(1,Math.min(4,farms.length))+'" data-user-farms="'+esc(u.username)+'" style="width:100%;max-width:330px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--onSurface)">'+farms.map(f=>'<option value="'+esc(f.id)+'" '+((u.farm_ids||[]).includes(f.id)?'selected':'')+'>'+esc(f.name)+' · '+esc(f.code)+'</option>').join("")+'</select><div data-ph-box="'+esc(u.username)+'">'+phControl+'</div>':'')+'</div>'+(u.username!=="admin"?'<button class="chip" data-del-user="'+esc(u.username)+'" style="color:var(--error)">Delete</button>':"")+'</div>';
-  }).join("");
-  $("usersList").querySelectorAll("[data-user-role]").forEach(sel=>sel.onchange=async()=>{try{await apiFetch("/api/users/"+encodeURIComponent(sel.dataset.userRole)+"/roles",{method:"PUT",body:JSON.stringify({roles:sel.value})});const user=S.users.find(x=>x.username===sel.dataset.userRole);if(user){user.role=sel.value;const result=await apiFetch("/api/users");S.users=result;renderUsers();}toast("User role updated ✓");}catch(e){toast(e.message||"Could not update role");}});
-  $("usersList").querySelectorAll("[data-user-farms]").forEach(sel=>sel.onchange=async()=>{try{await apiFetch("/api/users/"+encodeURIComponent(sel.dataset.userFarms)+"/farms",{method:"PUT",body:JSON.stringify({farm_ids:Array.from(sel.selectedOptions).map(o=>o.value)})});const user=S.users.find(x=>x.username===sel.dataset.userFarms);if(user)user.farm_ids=Array.from(sel.selectedOptions).map(o=>o.value);S.users=await apiFetch("/api/users");renderUsers();toast("Farm access updated ✓");}catch(e){toast(e.message||"Could not update farm access");}});
-  $("usersList").querySelectorAll("[data-user-polyhouses]").forEach(sel=>sel.onchange=async()=>{try{const assigned=Array.from(sel.selectedOptions).map(o=>o.value);await apiFetch("/api/users/"+encodeURIComponent(sel.dataset.userPolyhouses)+"/polyhouses",{method:"PUT",body:JSON.stringify({polyhouses:assigned})});const user=S.users.find(x=>x.username===sel.dataset.userPolyhouses);if(user)user.polyhouses=assigned;toast("Polyhouse access updated ✓");}catch(e){toast(e.message||"Could not update polyhouse access");}});
-  $("usersList").querySelectorAll("[data-del-user]").forEach(b=>b.onclick=async()=>{if(confirm("Delete user "+b.dataset.delUser+"?")){try{await apiFetch("/api/users/"+encodeURIComponent(b.dataset.delUser),{method:"DELETE"});S.users=S.users.filter(u=>u.username!==b.dataset.delUser);renderUsers();toast("User deleted");}catch(e){toast(e.message||"Could not delete user");}}});
-  const newPh=$("newUserPolyhouses");if(newPh){newPh.innerHTML=phs.map(ph=>'<option value="'+esc(ph)+'">'+esc(ph)+'</option>').join("");newPh.disabled=$("newUserRole").value==="admin";}
+  const farmOptions=(S.farms||[]).map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+' · '+esc(f.code)+'</option>').join("");
+  $("usersList").innerHTML=S.users.map(u=>'<div class="list-item" style="align-items:flex-start"><div style="flex:1;min-width:160px"><b>'+esc(u.username)+'</b> · '+esc(u.name)+'<label class="caption" style="display:block;margin-top:5px">Role <select data-user-role="'+esc(u.username)+'" style="margin-left:5px;padding:5px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--onSurface)"><option value="viewer" '+(u.role==="viewer"?'selected':'')+'>Viewer</option><option value="editor" '+(u.role==="editor"?'selected':'')+'>Editor</option><option value="admin" '+(u.role==="admin"?'selected':'')+'>Admin</option></select></label>'+(authSession()?'<label class="caption" style="display:block;margin-top:6px">Farm access (Ctrl/Cmd-click for multiple)</label><select multiple size="'+Math.max(1,Math.min(4,(S.farms||[]).length))+'" data-user-farms="'+esc(u.username)+'" style="width:100%;max-width:330px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--onSurface)">'+(S.farms||[]).map(f=>'<option value="'+esc(f.id)+'" '+((u.farm_ids||[]).includes(f.id)?'selected':'')+'>'+esc(f.name)+' · '+esc(f.code)+'</option>').join("")+'</select>':'')+'</div>'+(u.username!=="admin"?'<button class="chip" data-del-user="'+esc(u.username)+'" style="color:var(--error)">Delete</button>':"")+'</div>').join("");
+  $("usersList").querySelectorAll("[data-user-role]").forEach(sel=>sel.onchange=async()=>{try{await apiFetch("/api/users/"+encodeURIComponent(sel.dataset.userRole)+"/roles",{method:"PUT",body:JSON.stringify({roles:sel.value})});const user=S.users.find(x=>x.username===sel.dataset.userRole);if(user)user.role=sel.value;toast("User role updated ✓");}catch(e){toast(e.message||"Could not update role");}});
+  $("usersList").querySelectorAll("[data-user-farms]").forEach(sel=>sel.onchange=async()=>{try{await apiFetch("/api/users/"+encodeURIComponent(sel.dataset.userFarms)+"/farms",{method:"PUT",body:JSON.stringify({farm_ids:Array.from(sel.selectedOptions).map(o=>o.value)})});const user=S.users.find(x=>x.username===sel.dataset.userFarms);if(user)user.farm_ids=Array.from(sel.selectedOptions).map(o=>o.value);toast("Farm access updated ✓");}catch(e){toast(e.message||"Could not update farm access");}});
+  $("usersList").querySelectorAll("[data-del-user]").forEach(b=> b.onclick=async()=>{ if(confirm("Delete user "+b.dataset.delUser+"?")){ try{if(authSession())await apiFetch("/api/users/"+encodeURIComponent(b.dataset.delUser),{method:"DELETE"});S.users=S.users.filter(u=>u.username!==b.dataset.delUser);renderUsers();toast("User deleted");}catch(e){toast(e.message||"Could not delete user");} } });
 }
-$("newUserRole").onchange=()=>{$("newUserPolyhouses").disabled=$("newUserRole").value==="admin";};
 $("addUser").onclick=async()=>{
   const un=$("newUserName").value.trim(), pw=$("newUserPass").value.trim(), name=$("newUserDisplay").value.trim()||un, role=$("newUserRole").value;
-  if(un.length<3 || pw.length<12) return toast("Username needs 3+ characters and password 12+.");
+  if(un.length<3 || pw.length<8) return toast("Username needs 3+ characters and password 8+.");
   if(S.users.find(x=>x.username.toLowerCase()===un.toLowerCase())) return toast("Username already exists");
-  const polyhouses=role==="admin"?[]:Array.from($("newUserPolyhouses").selectedOptions).map(o=>o.value);
-  try{if(authSession())await apiFetch("/api/users",{method:"POST",body:JSON.stringify({username:un,password:pw,name,role,polyhouses})});
-    S.users.push({username:un,name,role,farm_ids:[authSession()?.farmId].filter(Boolean),polyhouses});$("newUserName").value=$("newUserPass").value=$("newUserDisplay").value="";Array.from($("newUserPolyhouses").options).forEach(o=>o.selected=false);renderUsers();toast("User added ✓");
+  try{if(authSession())await apiFetch("/api/users",{method:"POST",body:JSON.stringify({username:un,password:pw,name,role})});
+    S.users.push({username:un,name,role});$("newUserName").value=$("newUserPass").value=$("newUserDisplay").value="";renderUsers();toast("User added ✓");
   }catch(e){toast(e.message||"Could not create user");}
 };
 $("saveSettings").onclick=async()=>{
-  if(!isAdmin())return toast("Only admins can change settings");
   S.farm.name=$("setFarmName").value.trim()||S.farm.name;
   S.farm.code=$("setFarmCode").value.trim()||S.farm.code;
   S.farm.theme=$("setTheme").value;
@@ -1060,7 +967,7 @@ $("saveSettings").onclick=async()=>{
 };
 $("exportJson").onclick=()=>{
   const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}); const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download="vibrant-fresh-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+  a.href=URL.createObjectURL(blob); a.download="virant-fresh-backup.json"; a.click(); URL.revokeObjectURL(a.href);
 };
 $("resetDemo").onclick=()=>{ if(confirm("Reset all data to demo seed?")){ const keep=S.session; S=defaultState(); S.session=keep; save(); renderAll(); toast("Demo data reset ✓"); } };
 
@@ -1079,15 +986,9 @@ function renderAll(){
 }
 applyTheme();
 // Populate public farm picker; login works with the default VFF option if the server is offline.
-const enableLocalDemo=()=>{if(!API_BASE)$("offlineDemoBtn").style.display="block";};
-fetch(API_BASE+"/api/public/farms").then(r=>{if(!r.ok){enableLocalDemo();return [];}return r.json();}).then(farms=>{if(!Array.isArray(farms)||!farms.length){enableLocalDemo();return;}const sel=$("loginFarm");sel.innerHTML=farms.map(f=>'<option value="'+esc(f.code)+'">'+esc(f.name)+' · '+esc(f.code)+'</option>').join("");}).catch(enableLocalDemo);
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-if(API_BASE){
-  // A deployed, remote-backed app never reveals cached farm data until the server
-  // revalidates role and current PH assignments for this session.
-  showLogin();
-  if(authSession())refreshSync().then(()=>{if(apiOnline&&S.session)showApp();});
-}else if(S.session){showApp();if(authSession())refreshSync();}else showLogin();
+fetch("/api/public/farms").then(r=>r.ok?r.json():[]).then(farms=>{if(!Array.isArray(farms)||!farms.length)return;const sel=$("loginFarm");sel.innerHTML=farms.map(f=>'<option value="'+esc(f.code)+'">'+esc(f.name)+' · '+esc(f.code)+'</option>').join("");}).catch(()=>{});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(()=>{});
+if(S.session){showApp();if(authSession())refreshSync();}else showLogin();
 </script>
 </body>
 </html>
