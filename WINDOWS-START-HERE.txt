@@ -1,0 +1,31 @@
+VIBRANT FRESH TRACKER — WINDOWS PACKAGE
+======================================
+
+This is the complete project, not just a .bat launcher. The setup wizard and local API use Python 3.10+ (no pip packages). Public access uses Tailscale Funnel.
+
+BEFORE YOU START
+1. Install Python 3.10+ for Windows from https://www.python.org/downloads/windows/ . Keep the Python Launcher (py) enabled. Tkinter is normally included with the standard Windows installer.
+2. Install Tailscale for Windows from https://tailscale.com/download and sign in.
+3. Put the project in a normal local folder, such as C:\\VibrantFreshTracker. Do not put the database or credentials in GitHub.
+
+FIRST RUN
+1. Double-click Setup-Windows.bat.
+2. In the wizard, enter your farm name/code, admin name/username/password, and the GitHub Pages site URL. Choose a data folder outside this project folder.
+3. Double-click Start-Windows.bat. Approve Tailscale Funnel if the browser prompts you. Leave the black launcher window open while people need access.
+4. Copy the https://...ts.net URL shown in the launcher.
+5. In GitHub repository Settings > Secrets and variables > Actions > Variables, create VFF_API_BASE with that URL as its value. It is a public URL, not a secret.
+6. Run the GitHub Actions workflow named “Deploy Fresh Tracker frontend to GitHub Pages”.
+7. Use the GitHub Pages URL for login from devices anywhere. The laptop and internet must remain on during use.
+8. In app Settings (admin only), create users and assign each editor/viewer to the polyhouses they should access on the active farm. Admins have all-PH access. Farm settings, targets, lists, user roles and assignments can only be changed by admins.
+
+EVERY DAY
+Double-click Start-Windows.bat in the morning; leave its window open while entries are needed. Closing the window or shutting the laptop makes the shared backend unavailable. The static GitHub Pages site remains up, but it cannot save to the shared database until the laptop is running again.
+
+SAFETY
+- Never upload backend\\.env, *.db, *.sqlite3, Backups, or farm records to GitHub.
+- The wizard hashes the admin password in SQLite. backend\\.env contains the local signing key and is git-ignored.
+- The launcher creates a local database backup at startup. Copy backups to another drive/location periodically.
+- GitHub Pages source is public on a free GitHub account. It contains no farm records or server credentials.
+
+LIMITS
+This is free software/services, not unlimited hosting: laptop disk, power, network, and Tailscale Funnel bandwidth are finite. Remote access works only while the laptop/backend/tunnel are running.
