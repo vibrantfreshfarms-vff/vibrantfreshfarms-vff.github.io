@@ -1,9 +1,0 @@
-.env
-backend/.env
-*.db
-*.db-shm
-*.db-wal
-*.sqlite3
-__pycache__/
-*.py[cod]
-backups/
