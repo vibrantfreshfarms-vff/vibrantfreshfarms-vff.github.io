@@ -1,0 +1,22 @@
+# Node dependencies and generated output
+node_modules/
+**/node_modules/
+dist/
+_site/
+coverage/
+
+# Secrets, local configuration, and farm data
+.env
+.env.*
+!.env.example
+backend/data/
+backend/logs/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Local operating-system/editor files
+.DS_Store
+Thumbs.db
+*.log

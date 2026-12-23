@@ -1,0 +1,51 @@
+name: Build Windows Setup Installer
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate PowerShell setup scripts
+        shell: pwsh
+        run: |
+          $errors = @()
+          Get-ChildItem windows-installer -Filter *.ps1 -Recurse | ForEach-Object {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              $errors += ($parseErrors | ForEach-Object { "$($_.Extent.File):$($_.Extent.StartLineNumber): $($_.Message)" })
+            }
+          }
+          if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Error $_ }; exit 1 }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Compile setup executable
+        shell: pwsh
+        run: |
+          $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $compiler)) { throw "Inno Setup compiler not found at $compiler" }
+          & $compiler 'windows-installer\VibrantFreshTrackerSetup.iss'
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed with exit code $LASTEXITCODE" }
+          if (-not (Test-Path 'dist\VibrantFreshTrackerSetup.exe')) { throw 'Installer executable was not generated.' }
+
+      - name: Upload Windows setup artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: VibrantFreshTrackerSetup-Windows
+          path: dist/VibrantFreshTrackerSetup.exe
+          if-no-files-found: error
+          retention-days: 14

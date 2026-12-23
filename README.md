@@ -36,7 +36,9 @@ On iPhone/iPad, open the deployed HTTPS site in Safari, tap **Share → Add to H
 
 ## Windows install
 
-Extract the repository and run [`windows-installer/Install.cmd`](windows-installer/Install.cmd) on the Windows 10/11 host. The guided installer installs Node.js LTS if needed, installs the backend packages, initializes the local database and first admin, optionally installs Tailscale, adds API autostart at user sign-in, and creates desktop start/stop shortcuts. It does not subscribe to a Tailscale plan, configure an account, or put credentials in GitHub.
+The Windows setup can be started from the repository using [`windows-installer/Install.cmd`](windows-installer/Install.cmd), or downloaded as an unsigned setup executable. In **Actions → Build Windows Setup Installer**, run the workflow on `main`, then download the `VibrantFreshTrackerSetup-Windows` artifact and save `VibrantFreshTrackerSetup.exe` before the artifact expires. Windows may show an Unknown publisher warning because the executable is not code-signed.
+
+The guided installer installs Node.js LTS if needed, installs the backend packages, initializes the local database and first admin, optionally installs Tailscale, adds API autostart at user sign-in, and creates desktop start/stop shortcuts. It does not subscribe to a Tailscale plan, configure an account, or put credentials in GitHub.
 
 Follow [`docs/SETUP-GUIDE.md`](docs/SETUP-GUIDE.md) to finish Tailscale login/approval, get the stable API hostname, share the staff link, and operate/backup the system.
 
