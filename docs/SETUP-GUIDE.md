@@ -1,6 +1,6 @@
 # Vibrant Fresh Tracker — guided setup
 
-This package adds a Windows-hosted API and SQLite database to the existing GitHub Pages frontend. The installer is a PowerShell/cmd setup bundle, not a signed commercial `.exe`: it downloads the official Node.js LTS and Tailscale Windows installers when needed, installs backend packages, creates the database and first admin, and adds desktop start/stop controls.
+This package adds a Windows-hosted API and SQLite database to the existing GitHub Pages frontend. The guided setup can be run from the PowerShell/cmd files or downloaded as an unsigned `.exe` built by the **Build Windows Setup Installer** GitHub Actions workflow. Download the `VibrantFreshTrackerSetup-Windows` artifact and save it locally; Windows may show an Unknown publisher warning because the executable is not code-signed. The setup downloads official Node.js LTS and Tailscale Windows installers when needed, installs backend packages, creates the database and first admin, and adds desktop start/stop controls.
 
 ## Read this first: Tailscale plan and access model
 
