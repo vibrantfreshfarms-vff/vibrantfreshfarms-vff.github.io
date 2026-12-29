@@ -312,6 +312,12 @@ async function updateFarm(c: Ctx, id: string, b: Obj) {
 
 async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": req.headers.get("origin") || FRONTEND_ORIGIN, "access-control-allow-headers": "authorization, apikey, content-type, x-farm-id", "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS", "vary": "origin" } });
+  if (new URL(req.url).pathname.endsWith("/__diag")) {
+    const rp = new URL(req.url).pathname;
+    const mk = "/functions/v1/vff-api";
+    const ix = rp.indexOf(mk);
+    return response({ raw_pathname: rp, marker_index: ix, computed_path: ix >= 0 ? (rp.slice(ix + mk.length) || "/") : rp, method: req.method }, 200, req);
+  }
   const marker = "/functions/v1/vff-api";
   const pathname = new URL(req.url).pathname;
   const pos = pathname.indexOf(marker);
