@@ -10,7 +10,7 @@ The Edge API handles farm-scoped snapshots and record sync, configuration, Farms
 
 ## GitHub upload package
 
-The curated upload bundle is `vff-supabase-github-upload.zip`. It includes the static frontend, Supabase SQL/functions/setup scripts, GitHub Actions, and the security regression test. It intentionally excludes the old `backend/`, Windows installers, and legacy Windows docs from the Supabase deployment package.
+The repository root is the curated Supabase package: static frontend, Supabase SQL/functions/setup scripts, GitHub Actions, and security regression tests. It intentionally excludes the old Node/SQLite `backend/`, Windows installers, and legacy Windows docs from the Supabase deployment package.
 
 Do **not** upload `.env` files, service-role keys, bootstrap tokens, passwords, real farm exports, database files, or project secrets. `supabase-config.js` contains only a project URL and public anon/publishable key; never put a service-role key there.
 
