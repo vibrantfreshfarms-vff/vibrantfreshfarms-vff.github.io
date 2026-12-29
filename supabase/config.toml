@@ -1,0 +1,7 @@
+project_id = "vff-tracker"
+
+[functions.vff-api]
+verify_jwt = false
+
+[functions.bootstrap-admin]
+verify_jwt = false

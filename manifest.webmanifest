@@ -1,0 +1,20 @@
+{
+  "name": "Vibrant Fresh Farms — Fresh Tracker",
+  "short_name": "Fresh Tracker",
+  "description": "Online-only farm production, packhouse, departments and store inventory tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FBFBF8",
+  "theme_color": "#71862D",
+  "icons": [
+    {
+      "src": "./assets/vibrant-mark.png",
+      "sizes": "300x300",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

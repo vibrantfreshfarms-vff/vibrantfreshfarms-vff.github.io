@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Vibrant Fresh Farms">
+  <rect width="128" height="128" rx="28" fill="#fff"/>
+  <path d="M17 14h54c23 0 42 19 42 42v55H43c-15 0-26-11-26-27z" fill="#fff" stroke="#888" stroke-width="4"/>
+  <path d="M48 91c-9-15-7-42 1-60 12 12 14 31 8 47-2 6-5 11-9 13z" fill="#A4BC44"/>
+  <path d="M51 92c11-25 28-44 52-58 0 25-16 43-43 53-3 1-6 3-9 5z" fill="#888"/>
+  <path d="M48 92c3 9 10 13 18 11 9-2 15-10 18-19M58 88c-7-3-13 1-13 8 0 7 6 11 12 9 5-1 9-5 11-10M75 78c7 4 10 10 9 17" fill="none" stroke="#C94D71" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
