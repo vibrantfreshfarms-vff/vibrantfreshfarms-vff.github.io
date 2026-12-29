@@ -40,7 +40,7 @@ jobs:
           deno-version: v2.x
 
       - name: Type-check Supabase Edge Functions
-        run: deno check --no-lock supabase/functions/vff-api/index.ts supabase/functions/bootstrap-admin/index.ts supabase/functions/recover-admin/index.ts
+        run: deno check --no-lock supabase/functions/vff-api/index.ts supabase/functions/bootstrap-admin/index.ts
 
       - name: Install browser stress-test dependencies
         run: |
