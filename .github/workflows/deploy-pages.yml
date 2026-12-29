@@ -88,7 +88,7 @@ jobs:
             echo "::error::Add the Supabase personal access token as the GitHub Actions secret SUPABASE_ACCESS_TOKEN."
             exit 1
           fi
-          npx --yes supabase@latest functions deploy vff-api --project-ref eqdbgiznnpblobvakmbp --no-verify-jwt
+          npx --yes supabase@latest functions deploy vff-api --remote=eqdbgiznnpblobvakmbp --no-verify-jwt --yes
 
   deploy:
     environment:
