@@ -312,16 +312,16 @@ async function updateFarm(c: Ctx, id: string, b: Obj) {
 
 async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": req.headers.get("origin") || FRONTEND_ORIGIN, "access-control-allow-headers": "authorization, apikey, content-type, x-farm-id", "access-control-allow-methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS", "vary": "origin" } });
-  if (new URL(req.url).pathname.endsWith("/__diag")) {
-    const rp = new URL(req.url).pathname;
-    const mk = "/functions/v1/vff-api";
-    const ix = rp.indexOf(mk);
-    return response({ raw_pathname: rp, marker_index: ix, computed_path: ix >= 0 ? (rp.slice(ix + mk.length) || "/") : rp, method: req.method }, 200, req);
-  }
-  const marker = "/functions/v1/vff-api";
   const pathname = new URL(req.url).pathname;
-  const pos = pathname.indexOf(marker);
-  const path = pos >= 0 ? (pathname.slice(pos + marker.length) || "/") : pathname;
+  // The platform may present the request either with the classic prefix
+  // (/functions/v1/vff-api/...) or with only the slug (/vff-api/...).
+  // Strip whichever applies so routes match in both shapes.
+  let path = pathname;
+  for (const prefix of ["/functions/v1/vff-api", "/vff-api"]) {
+    const at = path.indexOf(prefix);
+    if (at >= 0) { path = path.slice(at + prefix.length) || "/"; break; }
+  }
+  if (!path.startsWith("/")) path = "/" + path;
   const url = new URL(req.url), method = req.method.toUpperCase();
   const body = ["POST", "PUT", "PATCH", "DELETE"].includes(method) ? await bodyOf(req) : {};
   const b = isObj(body) ? body : {};
