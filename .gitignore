@@ -1,0 +1,28 @@
+# Node and Deno caches/build output
+node_modules/
+**/node_modules/
+.deno/
+_site/
+dist/
+coverage/
+
+# Supabase local CLI state and environment files
+supabase/.temp/
+supabase/.branches/
+.env
+.env.*
+!.env.example
+
+# Secrets and real operational data
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.csv
+*.xlsx
+*.jsonl
+
+# Local operating-system/editor files
+.DS_Store
+Thumbs.db
+*.log

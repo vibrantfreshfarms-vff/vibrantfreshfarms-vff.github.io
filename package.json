@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "DOM security regression tests for the online-only static frontend",
-  "scripts": {"test": "node tests/frontend_online_security.cjs"},
-  "devDependencies": {"jsdom": "^26.1.0"},
-  "engines": {"node": ">=18"}
+  "scripts": {
+    "test": "node tests/frontend_online_security.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
